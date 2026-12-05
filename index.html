@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#14532d" />
+<title>Our Little Garden — Family</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="intro" id="intro" role="dialog" aria-label="Welcome to Our Little Garden">
+    <div class="intro-glow" aria-hidden="true"></div>
+    <div class="intro-sparkles" aria-hidden="true">
+      <i style="--x:9%;--y:24%;--d:.2s;--s:7px"></i>
+      <i style="--x:22%;--y:70%;--d:1.1s;--s:5px"></i>
+      <i style="--x:78%;--y:20%;--d:.6s;--s:8px"></i>
+      <i style="--x:88%;--y:62%;--d:1.5s;--s:6px"></i>
+      <i style="--x:66%;--y:82%;--d:.9s;--s:5px"></i>
+    </div>
+    <div class="intro-scene">
+      <div class="intro-plant" aria-hidden="true">
+        <span class="intro-ground"></span>
+        <span class="intro-stem"></span>
+        <span class="intro-leaf intro-leaf-l"></span>
+        <span class="intro-leaf intro-leaf-r"></span>
+        <span class="intro-bloom">
+          <span></span><span></span><span></span><span></span><span></span>
+          <i></i>
+        </span>
+      </div>
+      <p class="intro-kicker">A little place for our family</p>
+      <h1 class="intro-title">Our Little <span>Garden</span></h1>
+      <p class="intro-sub">Growing a little closer, one leaf at a time.</p>
+      <div class="intro-load" aria-hidden="true"><span></span></div>
+      <button class="intro-skip" type="button" data-intro-skip>Tap to step in</button>
+    </div>
+  </div>
+
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="true" aria-label="Mute garden sounds"></button>
+
+  <div class="bg" aria-hidden="true">
+    <div class="rays"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="texture" id="texture"></div>
+    <div class="weather" id="weather"></div>
+  </div>
+
+  <div class="vines" aria-hidden="true">
+    <div class="vine vine-left" id="vineLeft"></div>
+    <div class="vine vine-right" id="vineRight"></div>
+  </div>
+
+  <div class="floaters" id="floaters" aria-hidden="true"></div>
+  <div class="motes" id="motes" aria-hidden="true"></div>
+
+  <main class="scene">
+    <div class="screens">
+
+      <!-- Welcome -->
+      <section class="screen active" id="screen-welcome" aria-labelledby="welcomeTitle">
+        <div class="brand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 3C11 3.2 4.2 8.4 3.2 18.4c-.1 1 .7 1.7 1.6 1.4C14 17.2 18.4 11.6 21 3Z" fill="currentColor"/><path d="M6 18c2.6-5 6-8.2 10-10" fill="none" stroke="#0a3320" stroke-width="1.4" stroke-linecap="round" opacity=".45"/></svg>
+          Our Little Garden
+        </div>
+        <h1 class="hero-title" id="welcomeTitle">Who’s stepping<br><span class="hl">into the garden?</span></h1>
+        <p class="hero-sub">Two little paths, one happy family. Give a few leaves every day and watch the garden grow from day one.</p>
+
+        <div class="garden-weather" id="gardenWeather" data-tier="zero" aria-live="polite">
+          <div class="gw-top">
+            <span class="gw-title">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 14c0-3.3 2.7-6 6-6h1v1.5a5.5 5.5 0 0 1-5.5 5.5H12"/><path d="M12 17c0-2.8-2.2-5-5-5H6v1.5A4.5 4.5 0 0 0 10.5 18H12"/></svg>
+              Family garden
+            </span>
+            <span class="gw-value"><b id="gardenPct">0</b><i>%</i></span>
+          </div>
+          <div class="gw-track" role="progressbar" aria-label="Whole family garden health" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gardenTrack">
+            <span class="gw-fill" id="gardenFill"></span>
+          </div>
+          <div class="gw-foot">
+            <span id="gardenMood">The garden is waiting for its first leaves.</span>
+            <span id="gardenLeaves">0 / 0 leaves</span>
+          </div>
+        </div>
+
+        <button class="crown-card" id="crownCard" type="button" hidden></button>
+
+        <div class="choice-grid" id="choiceGrid"></div>
+
+        <p class="hint">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c0-3.3 2.7-6 6-6h1v2a6 6 0 0 1-6 6"/><path d="M12 16c0-2.8-2.2-5-5-5H6v2a5 5 0 0 0 5 5"/></svg>
+          Choose a path to begin
+        </p>
+        <button class="control-link" type="button" data-open-edit>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V21h-4v-.08a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3v-4h.08A1.7 1.7 0 0 0 4.63 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1-1.55V3h4v.08a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.55 1H21v4h-.08a1.7 1.7 0 0 0-1.52 1Z"/></svg>
+          Edit garden categories
+        </button>
+      </section>
+
+      <!-- Profiles -->
+      <section class="screen" id="screen-profiles" aria-labelledby="profilesTitle" aria-hidden="true">
+        <div class="topbar">
+          <button class="back-btn" data-back type="button" aria-label="Go back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>
+          </button>
+          <span class="group-badge" id="groupBadge">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3C11 3.2 4.2 8.4 3.2 18.4c-.1 1 .7 1.7 1.6 1.4C14 17.2 18.4 11.6 21 3Z"/></svg>
+            <span id="groupBadgeText">Parents</span>
+          </span>
+          <button class="back-btn gear-btn" type="button" data-open-edit aria-label="Edit score categories" title="Edit score categories">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-2.83 2.83-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1 1.55V21h-4v-.08a1.7 1.7 0 0 0-1.11-1.55 1.7 1.7 0 0 0-1.87.34l-.06.06-2.83-2.83.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3v-4h.08A1.7 1.7 0 0 0 4.63 8.9a1.7 1.7 0 0 0-.34-1.88l-.06-.06 2.83-2.83.06.06a1.7 1.7 0 0 0 1.88.34 1.7 1.7 0 0 0 1-1.55V3h4v.08a1.7 1.7 0 0 0 1 1.55 1.7 1.7 0 0 0 1.88-.34l.06-.06 2.83 2.83-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.55 1H21v4h-.08a1.7 1.7 0 0 0-1.52 1Z"/></svg>
+          </button>
+        </div>
+        <h1 class="screen-title" id="profilesTitle">Who’s this?</h1>
+        <p class="hero-sub">Choose your profile to step into the garden.</p>
+        <div class="profile-grid" id="profileGrid"></div>
+        <p class="hint">Press Esc to head back</p>
+      </section>
+
+      <!-- Profile garden card -->
+      <section class="screen" id="screen-hello" aria-labelledby="helloName" aria-hidden="true">
+        <div class="hello-wrap">
+          <div class="hello-card" id="profileCard">
+            <span class="corner-flower corner-flower--tl" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <g stroke="#123a26" stroke-width="2">
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffb3c8"/>
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffc6d6" transform="rotate(72 24 24)"/>
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffb3c8" transform="rotate(144 24 24)"/>
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffc6d6" transform="rotate(216 24 24)"/>
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffb3c8" transform="rotate(288 24 24)"/>
+                  <circle cx="24" cy="24" r="6.4" fill="#ffd166"/>
+                </g>
+              </svg>
+            </span>
+            <span class="corner-flower corner-flower--br" aria-hidden="true">
+              <svg viewBox="0 0 48 48" fill="none">
+                <g stroke="#123a26" stroke-width="2">
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffe4a6"/>
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffd98f" transform="rotate(72 24 24)"/>
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffe4a6" transform="rotate(144 24 24)"/>
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffd98f" transform="rotate(216 24 24)"/>
+                  <ellipse cx="24" cy="11" rx="7.2" ry="9.8" fill="#ffe4a6" transform="rotate(288 24 24)"/>
+                  <circle cx="24" cy="24" r="6.4" fill="#b7e88f"/>
+                </g>
+              </svg>
+            </span>
+            <span class="corner-leaf corner-leaf--tr" aria-hidden="true"></span>
+
+            <div class="hello-avatar" id="helloAvatar">
+              <div class="avatar-orbit" id="helloDecor" aria-hidden="true"></div>
+              <span class="avatar" id="helloFace"></span>
+            </div>
+
+            <p class="hello-group" id="helloGroup">Parents · Garden keeper</p>
+            <h1 class="hello-name" id="helloName">Papa</h1>
+
+            <div class="hello-tools" aria-label="Profile tools">
+              <button class="hello-tool" type="button" data-progress-current title="Open the leaf progress graph" aria-label="Open the leaf progress graph">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V4"/><path d="M4 20h16"/><path d="m7 15 4-4 3 2 5-6"/></svg>
+                <span>Progress</span>
+              </button>
+              <button class="hello-tool" type="button" data-lock-current title="Set or change this profile's 4-digit password" aria-label="Set or change this profile's 4-digit password">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4.5" y="10" width="15" height="10.5" rx="3"/><path d="M8 10V7.8a4 4 0 0 1 8 0V10"/><path d="M12 14.2v2.4"/></svg>
+                <span>Password</span>
+              </button>
+            </div>
+
+            <div class="bio-note">
+              <div class="bio-head">
+                <span class="bio-label">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"/><path d="M12 13c0-3.3 2.7-6 6-6h1v2a6 6 0 0 1-6 6"/><path d="m12 7-3-3"/><path d="M9 9c0-2.2-1.8-4-4-4H4v1.5A3.5 3.5 0 0 0 7.5 10H9"/></svg>
+                  My little bio
+                </span>
+                <span class="bio-edit" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                  tap to edit
+                </span>
+              </div>
+              <div class="bio-text" id="bioText" contenteditable="plaintext-only" role="textbox" aria-multiline="true" aria-label="Editable bio" spellcheck="false"></div>
+              <span class="bio-saved" id="bioSaved" aria-live="polite">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 13 4 4L19 7"/></svg>
+                Saved
+              </span>
+            </div>
+
+            <div class="score-block" id="scoreBlock">
+              <div class="score-head">
+                <span class="score-label">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 14c0-3.3 2.7-6 6-6h1v1.5a5.5 5.5 0 0 1-5.5 5.5H12"/><path d="M12 17c0-2.8-2.2-5-5-5H6v1.5A4.5 4.5 0 0 0 10.5 18H12"/></svg>
+                  Garden leaves
+                </span>
+                <span class="score-value"><b id="scoreNumber">0</b><i>%</i></span>
+              </div>
+              <div class="score-track" id="scoreTrack" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Garden leaf score">
+                <div class="score-fill" id="scoreFill">
+                  <span class="score-shine" aria-hidden="true"></span>
+                  <span class="score-sprout" aria-hidden="true">
+                    <svg viewBox="0 0 32 32" fill="none">
+                      <path d="M16 30V13" stroke="#0c3922" stroke-width="3" stroke-linecap="round"/>
+                      <path d="M16 19C16 12.4 11.4 8.6 4 8c-.4 7.2 4.4 11.4 12 11Z" fill="#a9e88f" stroke="#0c3922" stroke-width="2.2" stroke-linejoin="round"/>
+                      <path d="M16 16c0-5 3.8-8.6 10-9 .4 6.4-4 10.2-10 9Z" fill="#7fd18a" stroke="#0c3922" stroke-width="2.2" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                </div>
+              </div>
+              <div class="score-foot">
+                <span class="score-detail">
+                  <span id="scoreNote">0 of 0 leaves</span>
+                  <span class="score-today" id="scoreToday">Today 0 / 0 leaves</span>
+                </span>
+                <span class="score-mark" id="scoreMood">Dry</span>
+              </div>
+            </div>
+
+            <div class="topic-breakdown" id="topicBreakdown">
+              <div class="tb-head">
+                <span class="tb-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V10"/><path d="M12 14c0-4.5 3.2-7.7 8-8 .3 5.8-3.3 9-8 8Z"/><path d="M12 17c0-3.3-2.4-5.7-6-5.8-.2 4.3 2.4 6.6 6 5.8Z"/></svg>
+                  Leaves by kind
+                </span>
+                <span class="tb-sub" id="tbSub"></span>
+              </div>
+              <div class="tb-rows" id="tbRows"></div>
+            </div>
+
+            <div class="family-scores" id="familyScores" hidden>
+              <span class="family-scores-label">From family</span>
+              <div class="family-chips" id="familyChips"></div>
+            </div>
+
+            <div class="give-section" id="giveSection">
+              <div class="give-head">
+                <span class="give-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V11"/><path d="M12 14c0-3.3 2.7-6 6-6h1v1.5a5.5 5.5 0 0 1-5.5 5.5H12"/><path d="M12 17c0-2.8-2.2-5-5-5H6v1.5A4.5 4.5 0 0 0 10.5 18H12"/></svg>
+                  Give leaves
+                </span>
+                <span class="give-note" id="giveNote">Pick a person</span>
+              </div>
+              <div class="give-grid" id="giveGrid"></div>
+              <div class="rate-panel" id="ratePanel" hidden></div>
+            </div>
+
+            <div class="hello-actions">
+              <button class="btn btn-primary" data-go="profiles" type="button">Back to profiles</button>
+              <button class="btn btn-ghost" data-go="welcome" type="button">Home</button>
+            </div>
+          </div>
+          <p class="hint" id="helloHint">Your garden card · tap the note to edit your bio</p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <div class="wipe" id="wipe" aria-hidden="true"></div>
+  <div class="burst-layer" id="burstLayer" aria-hidden="true"></div>
+
+  <div class="edit-modal" id="editModal" hidden>
+    <div class="edit-backdrop" data-edit-close></div>
+    <div class="edit-card" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <div class="edit-head">
+        <div>
+          <p class="edit-kicker">Garden control panel</p>
+          <h2 id="editTitle">Edit score categories</h2>
+        </div>
+        <button class="edit-close" type="button" data-edit-close aria-label="Close control panel">×</button>
+      </div>
+      <p class="edit-note">Pick a family member, then rename, add, or remove the things they collect leaves for. Changes save automatically.</p>
+      <div class="edit-people" id="editPeople"></div>
+      <div class="edit-topics" id="editTopics"></div>
+      <div class="edit-add">
+        <input class="edit-input" id="editNewLabel" type="text" maxlength="32" placeholder="New category name" aria-label="New category name" autocomplete="off" />
+        <select class="edit-select" id="editNewIcon" aria-label="New category icon"></select>
+        <button class="btn btn-primary edit-add-btn" id="editAdd" type="button">Add</button>
+      </div>
+      <div class="edit-foot">
+        <button class="btn btn-ghost" type="button" id="editReset">Reset this person</button>
+        <button class="btn btn-primary" type="button" data-edit-close>Done</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-modal" id="progressModal" hidden>
+    <div class="progress-backdrop" data-progress-close></div>
+    <div class="progress-card" role="dialog" aria-modal="true" aria-labelledby="progressTitle">
+      <div class="progress-head">
+        <div class="progress-who">
+          <span class="progress-face" id="progressFace"></span>
+          <div class="progress-heading">
+            <p class="progress-kicker">Leaf progress</p>
+            <h2 id="progressTitle">Papa’s graph</h2>
+            <p class="progress-sub" id="progressSub"></p>
+          </div>
+        </div>
+        <button class="modal-close" type="button" data-progress-close aria-label="Close progress graph">×</button>
+      </div>
+      <div class="progress-summary" id="progressSummary"></div>
+      <div class="progress-controls">
+        <div class="seg" id="progressRange" role="group" aria-label="Graph range">
+          <button class="seg-btn" type="button" data-range="7">7 days</button>
+          <button class="seg-btn" type="button" data-range="14">14 days</button>
+          <button class="seg-btn" type="button" data-range="30">30 days</button>
+          <button class="seg-btn active" type="button" data-range="all">All time</button>
+        </div>
+        <div class="seg" id="progressMode" role="group" aria-label="Graph mode">
+          <button class="seg-btn" type="button" data-mode="daily">Per day</button>
+          <button class="seg-btn active" type="button" data-mode="total">Running total</button>
+        </div>
+      </div>
+      <div class="progress-legend" id="progressLegend"></div>
+      <div class="progress-chart" id="progressChart"></div>
+      <p class="progress-note" id="progressNote"></p>
+    </div>
+  </div>
+
+  <div class="lock-modal" id="lockModal" hidden>
+    <div class="lock-backdrop" data-lock-close></div>
+    <div class="lock-card" role="dialog" aria-modal="true" aria-labelledby="lockTitle">
+      <button class="modal-close lock-close" type="button" data-lock-close aria-label="Close password settings">×</button>
+      <div class="lock-head">
+        <span class="lock-face" id="lockFace"></span>
+        <p class="lock-kicker">Profile safety</p>
+        <h2 id="lockTitle">Password</h2>
+        <p class="lock-sub" id="lockSub"></p>
+      </div>
+      <div class="lock-status" id="lockStatus"></div>
+      <div class="lock-actions" id="lockActions"></div>
+      <p class="lock-note">A 4-digit PIN keeps little hands out. It is stored only on this device.</p>
+    </div>
+  </div>
+
+  <div class="pin-modal" id="pinModal" hidden>
+    <div class="pin-backdrop" data-pin-close></div>
+    <div class="pin-card" id="pinCard" role="dialog" aria-modal="true" aria-labelledby="pinTitle">
+      <button class="modal-close pin-close" type="button" data-pin-close aria-label="Close password entry">×</button>
+      <div class="pin-head">
+        <span class="pin-face" id="pinFace"></span>
+        <p class="pin-kicker" id="pinKicker">Profile lock</p>
+        <h2 id="pinTitle">Enter PIN</h2>
+        <p class="pin-sub" id="pinSub"></p>
+      </div>
+      <div class="pin-dots" id="pinDots" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="pin-error" id="pinError" role="alert" aria-live="polite"></p>
+      <div class="pin-pad" id="pinPad"></div>
+      <div class="pin-foot">
+        <span class="pin-step" id="pinStep"></span>
+        <button class="btn btn-ghost pin-cancel" type="button" data-pin-close>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+<script src="data.js"></script>
+<script src="sound.js"></script>
+<script src="garden.js"></script>
+</body>
+</html>
