@@ -1,0 +1,33 @@
+{
+  "id": "https://yesd0.github.io/our-little-garden-/",
+  "name": "Our Little Garden",
+  "short_name": "Little Garden",
+  "description": "A small animated family garden: give each other leaves, track progress, and watch the garden bloom.",
+  "start_url": "https://yesd0.github.io/our-little-garden-/",
+  "scope": "https://yesd0.github.io/our-little-garden-/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0d4a2d",
+  "theme_color": "#14532d",
+  "categories": ["family", "lifestyle"],
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
