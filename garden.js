@@ -691,7 +691,7 @@
     }, 0);
   }
 
-  function dailyTopicLeaves(personId, topicKey, date){
+  function dailyTopicStats(personId, topicKey, date){
     let total = 0;
     let count = 0;
     FAMILY_ORDER.forEach(fromId => {
@@ -703,7 +703,11 @@
       total += clampLeaves(value);
       count++;
     });
-    return count ? Math.round(total / count) : 0;
+    return { leaves: count ? Math.round(total / count) : 0, count };
+  }
+
+  function dailyTopicLeaves(personId, topicKey, date){
+    return dailyTopicStats(personId, topicKey, date).leaves;
   }
 
   function dailyLeaves(personId, date){
@@ -723,25 +727,32 @@
     const dates = dateList();
     const today = todayKey();
     let earned = 0;
+    let possible = 0;
     let todayEarned = 0;
     let ratedDays = 0;
     const byTopic = {};
     topics.forEach(t => { byTopic[t.key] = 0; });
 
     dates.forEach(date => {
+      let dayPossible = 0;
       topics.forEach(t => {
-        const value = dailyTopicLeaves(personId, t.key, date);
-        byTopic[t.key] += value;
-        earned += value;
-        if (date === today) todayEarned += value;
+        const res = dailyTopicStats(personId, t.key, date);
+        if (res.count > 0){
+          byTopic[t.key] += res.leaves;
+          earned += res.leaves;
+          dayPossible += LEAF_MAX;
+          if (date === today) todayEarned += res.leaves;
+        }
       });
       /* Blank days (nobody rated this person) are skipped entirely, so they
          neither add leaves nor drag the lifetime percentage down. */
-      if (ratedOnDay(personId, date)) ratedDays++;
+      if (dayPossible > 0){
+        ratedDays++;
+        possible += dayPossible;
+      }
     });
 
     const possiblePerDay = topics.length * LEAF_MAX;
-    const possible = possiblePerDay * ratedDays;
     const todayPossible = possiblePerDay;
     const pct = possible > 0
       ? Math.max(0, Math.min(100, Math.round((earned / possible) * 100)))
@@ -764,18 +775,17 @@
   function topicTotals(personId, topicKey){
     const dates = dateList();
     let total = 0;
-    dates.forEach(date => { total += dailyTopicLeaves(personId, topicKey, date); });
-
-    const by = [];
-    FAMILY_ORDER.filter(id => id !== personId).forEach(fromId => {
-      const scores = ratingGet(fromId, personId);
-      if (!scores) return;
-      const value = Number(scores[topicKey]);
-      if (!Number.isFinite(value)) return;
-      by.push({ fromId, leaves: clampLeaves(value) });
+    let ratedDays = 0;
+    dates.forEach(date => {
+      const res = dailyTopicStats(personId, topicKey, date);
+      if (res.count > 0){
+        total += res.leaves;
+        ratedDays++;
+      }
     });
 
-    return { total, by, max: LEAF_MAX * dates.length };
+    const todayCount = dailyTopicStats(personId, topicKey).count;
+    return { total, todayCount, max: LEAF_MAX * ratedDays };
   }
 
   function gardenHealth(){
@@ -795,25 +805,10 @@
   migrateLegacyRatings();
   ensureStartDate();
 
-  function renderFamilyChips(person){
-    const received = FAMILY_ORDER
-      .filter(id => id !== person.id)
-      .map(id => ({ fromId: id, leaves: ratingLeaves(id, person.id) }))
-      .filter(r => r.leaves !== null);
-    if (!received.length){
-      familyScores.hidden = true;
-      familyChips.innerHTML = "";
-      return;
-    }
-    const perRater = maxLeavesPerRater(person.id);
-    familyScores.hidden = false;
-    familyChips.innerHTML = received.map(r => {
-      const from = PERSON_BY_ID[r.fromId];
-      return `<span class="family-chip" title="${from.name} gave ${fmtLeaves(r.leaves)} of ${perRater} leaves today">
-        <span class="family-chip-face"><span class="avatar">${avatarSVG(from.av)}</span></span>
-        ${from.name} <b>${fmtLeaves(r.leaves)}</b><i>/${perRater}</i>
-      </span>`;
-    }).join("");
+  function renderFamilyChips(){
+    /* Keep individual givers and their point amounts private. */
+    familyScores.hidden = true;
+    familyChips.innerHTML = "";
   }
 
   function renderTopicBreakdown(person, stats){
@@ -829,8 +824,8 @@
         ? Math.max(0, Math.min(100, Math.round((totals.total / totals.max) * 100)))
         : 0;
       const tier = tierForPercent(pct);
-      const title = totals.by.length
-        ? `Today: ${totals.by.map(b => `${PERSON_BY_ID[b.fromId].name} ${fmtLeaves(b.leaves)}`).join(" · ")}`
+      const title = totals.todayCount
+        ? "Received family leaves today"
         : "No family leaves today yet";
       return `<div class="tb-row" title="${escapeHtml(title)}">
         <span class="tb-label">${topicIcon(t.icon)}<span>${escapeHtml(t.label)}</span></span>
